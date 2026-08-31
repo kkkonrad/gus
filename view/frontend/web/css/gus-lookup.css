@@ -1,0 +1,84 @@
+.kkkonrad-gus-lookup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* `button.` scoping raises specificity above the theme's base `button` styles. */
+button.kkkonrad-gus-lookup__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    background-color: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+button.kkkonrad-gus-lookup__button::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+button.kkkonrad-gus-lookup__button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+}
+
+button.kkkonrad-gus-lookup__button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button.kkkonrad-gus-lookup__button:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+button.kkkonrad-gus-lookup__button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.kkkonrad-gus-status {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: #6b7280;
+}
+
+.kkkonrad-gus-status--error {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+    button.kkkonrad-gus-lookup__button {
+        background-color: #3b82f6;
+    }
+
+    button.kkkonrad-gus-lookup__button:hover:not(:disabled) {
+        background-color: #2563eb;
+    }
+
+    .kkkonrad-gus-status {
+        color: #9ca3af;
+    }
+
+    .kkkonrad-gus-status--error {
+        color: #f87171;
+    }
+}

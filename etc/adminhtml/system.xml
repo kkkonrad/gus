@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Backend/etc/system_file.xsd">
+    <system>
+        <tab id="kkkonrad" translate="label" sortOrder="999998">
+            <label>Kkkonrad</label>
+        </tab>
+        <section id="gus" translate="label" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>GUS Integration</label>
+            <tab>kkkonrad</tab>
+            <resource>Kkkonrad_Gus::system_config</resource>
+            <group id="general" translate="label" type="text"
+                   sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enable" translate="label" type="select"
+                       sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module?</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="environment" translate="label comment" type="select"
+                       sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Environment</label>
+                    <comment>Test environment uses the public GUS sandbox key and returns fictitious data. Switch to Production once a real API key is entered below.</comment>
+                    <source_model>Kkkonrad\Gus\Model\Config\Source\Environment</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="api" translate="label" type="text"
+                   sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>API Credentials</label>
+                <field id="test_key" translate="label comment" type="text"
+                       sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Test (Sandbox) API Key</label>
+                    <comment>Publicly published GUS sandbox key. Only needs to change if GUS rotates the shared test key.</comment>
+                    <depends>
+                        <field id="enable">1</field>
+                        <field id="environment">test</field>
+                    </depends>
+                </field>
+                <field id="production_key" translate="label comment" type="obscure"
+                       sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Production API Key</label>
+                    <comment>Key issued by GUS after registering at https://api.stat.gov.pl for production access to the wyszukiwarkaregonpubl BIR1.1 service.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="enable">1</field>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="timeout" translate="label comment" type="text"
+                       sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Request Timeout (seconds)</label>
+                    <comment>Connection/response timeout applied to the SOAP calls made to the GUS API.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="cache" translate="label" type="text"
+                   sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Response Cache</label>
+                <field id="enabled" translate="label comment" type="select"
+                       sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cache Lookup Results?</label>
+                    <comment>Caches a successful NIP lookup so the same company is not requeried from GUS on every checkout attempt.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="lifetime" translate="label comment" type="text"
+                       sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cache Lifetime (seconds)</label>
+                    <comment>Default is 86400 (24 hours).</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enable">1</field>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="mapping" translate="label" type="text"
+                   sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Checkout Field Mapping</label>
+                <field id="auto_fill_company" translate="label comment" type="select"
+                       sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Overwrite Company Field with GUS Name?</label>
+                    <comment>If disabled, only the address fields (street, city, postcode) are filled in and the company name field is left untouched.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="set_country_pl" translate="label comment" type="select"
+                       sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Force Country to Poland on Match?</label>
+                    <comment>GUS only holds records for entities registered in Poland, so a successful lookup implies a Polish address.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/cache.xsd">
+    <type name="kkkonrad_gus" translate="label,description" instance="Kkkonrad\Gus\Model\Cache\Type">
+        <label>Kkkonrad GUS company lookups</label>
+        <description>Cached responses from the GUS REGON API, keyed by NIP.</description>
+    </type>
+</config>

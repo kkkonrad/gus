@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+Shared by every checkout the lookup hooks into; the button placement itself is
+resolved in JS, so each checkout only has to pull this handle in.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Kkkonrad_Gus::css/gus-lookup.css"/>
+        <script src="Kkkonrad_Gus::js/gus-lookup.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Kkkonrad\Gus\Block\CompanyLookup"
+                   name="kkkonrad.gus.lookup.config"
+                   template="Kkkonrad_Gus::lookup-config.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

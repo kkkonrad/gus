@@ -1,0 +1,6 @@
+<?php
+/** @var \Kkkonrad\Gus\Block\CompanyLookup $block */
+?>
+<?php if ($block->isEnabled()): ?>
+<script type="application/json" id="kkkonrad-gus-config"><?= /* @noEscape */ $block->getConfigJson() ?></script>
+<?php endif; ?>

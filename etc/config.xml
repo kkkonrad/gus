@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <gus>
+            <general>
+                <enable>1</enable>
+                <environment>test</environment>
+            </general>
+            <api>
+                <!-- Publicly documented GUS test-environment key, valid only against wyszukiwarkaregonpubl-test.stat.gov.pl -->
+                <test_key>abcde12345abcde12345</test_key>
+                <timeout>10</timeout>
+            </api>
+            <cache>
+                <enabled>1</enabled>
+                <lifetime>86400</lifetime>
+            </cache>
+            <mapping>
+                <auto_fill_company>1</auto_fill_company>
+                <set_country_pl>1</set_country_pl>
+            </mapping>
+        </gus>
+    </default>
+</config>
