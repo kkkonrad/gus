@@ -2,6 +2,56 @@
 
 Pobiera dane firmy (nazwa, adres, REGON) z rejestru GUS/REGON (usługa `wyszukiwarkaregonpubl`, BIR1.1) na podstawie numeru NIP i uzupełnia nimi pola checkoutu — zarówno standardowego checkoutu Magento, jak i Kkkonrad_Fastcheckout. Moduł jest niezależny od Hyvy — cała integracja frontendowa to zwykły, framework-agnostyczny JavaScript.
 
+![Checkout po kliknięciu „Pobierz z GUS”](docs/images/checkout-filled.png)
+
+## Co daje moduł
+
+- Przycisk **„Pobierz z GUS”** przy polu NIP w checkoutcie
+- Jedno kliknięcie uzupełnia firmę, ulicę z numerem, miasto, kod pocztowy, kraj i województwo
+- Walidacja NIP (suma kontrolna) zanim pójdzie zapytanie do GUS
+- Cache odpowiedzi per NIP (domyślnie 24 h)
+- Działa w standardowym checkoucie Magento i w Kkkonrad_Fastcheckout; nie wymaga Hyvä
+- Tryb testowy z publicznym kluczem sandboksowym GUS — można sprawdzić bez rejestracji
+
+## Wymagania
+
+- Magento 2.4, PHP 8.1–8.4 z rozszerzeniem `soap`
+- Biblioteka [`gusapi/gusapi`](https://github.com/johnzuk/GusApi) ^6.3 (Composer)
+- Klucz API BIR1.1 z GUS do pracy produkcyjnej (wniosek: https://api.stat.gov.pl/Home/RegonApi)
+
+## Instalacja
+
+Przez Composer (dociąga `gusapi/gusapi`):
+
+```bash
+composer config repositories.kkkonrad-gus vcs https://github.com/kkkonrad/gus.git
+composer require kkkonrad/gus:dev-master
+bin/magento module:enable Kkkonrad_Gus
+bin/magento setup:upgrade
+bin/magento cache:flush
+```
+
+Albo ręcznie do `app/code` (bibliotekę trzeba wtedy dodać osobno):
+
+```bash
+composer require gusapi/gusapi:^6.3
+git clone https://github.com/kkkonrad/gus.git app/code/Kkkonrad/Gus
+bin/magento module:enable Kkkonrad_Gus
+bin/magento setup:upgrade
+bin/magento cache:flush
+```
+
+## Jak używać
+
+1. Włącz pole NIP w checkoutcie: **Sklepy → Konfiguracja → Klienci → Konfiguracja klienta →
+   Opcje tworzenia nowego konta → Pokaż numer VAT w Storefront = Tak**. Bez tego pola moduł
+   nie ma gdzie dodać przycisku.
+2. **Sklepy → Konfiguracja → Kkkonrad → GUS Integration → General:** *Enabled = Tak*,
+   środowisko *test* (dane fikcyjne, bez klucza) albo *production*.
+3. Dla *production* wpisz klucz z GUS w **API Credentials** i zapisz.
+4. Wyczyść cache. W checkoutcie wpisz NIP (np. `5261040828`) i kliknij **Pobierz z GUS** —
+   pola adresu uzupełnią się same, a klient może je jeszcze poprawić.
+
 ## Konfiguracja
 
 Sklepy > Konfiguracja > Kkkonrad > GUS Integration:
@@ -37,5 +87,5 @@ Województwo z GUS trafia do `region_id`: obie implementacje przeładowują list
 
 ## Ograniczenia / uwagi
 
-- Ten sandbox nie ma dostępu do internetu, więc pełne end-to-end wywołanie SOAP do GUS nie zostało tu przetestowane — zweryfikowano natomiast DI, konfigurację, walidację NIP oraz poprawną obsługę błędu połączenia (wyjątek `GusApiException`).
+- Pełne wywołanie GUS sprawdzone na środowisku demo w checkoutcie Fastcheckout (zrzut wyżej); błąd połączenia kończy się wyjątkiem `GusApiException` i komunikatem dla klienta, a checkout działa dalej.
 - Frontend przetestowano na zasymulowanym DOM obu checkoutów (jsdom): wstrzykiwanie przycisku, zasięg pól, uzupełnianie i asynchroniczne dopasowanie regionu.
