@@ -81,7 +81,7 @@ Wspólne dla obu: skrypt szuka pola VAT, dokleja przy nim przycisk „Fetch from
 
 - **Standardowy checkout Magento** (`/checkout`) — każdy adres renderuje własny `<form>` (formularz wysyłki plus po jednym formularzu płatności), a pola mają zwykłe atrybuty `name` (`vat_id`, `company`, `street[0]`, `city`, `postcode`, `country_id`, `region_id`). Formularz danego pola VAT wyznacza zasięg pozostałych pól, więc uzupełnienie adresu wysyłki nie rusza formularza rozliczeniowego. Knockoutowy binding `value` czyta natywne `change`, więc nie trzeba dotykać komponentów UI.
   - Pole VAT pojawia się w checkoucie tylko przy włączonym *Klienci > Konfiguracja klienta > Nazwa i adres > Pokaż numer VAT w Storefront* (`customer/create_account/vat_frontend_visibility`). Bez tego nie ma gdzie wstrzyknąć przycisku.
-- **Kkkonrad_Fastcheckout** (`/fast-checkout`) — pola Magewire są oznaczone `data-wire-field` (`vatId`/`billingVatId` i warianty `billing*`), a Fastcheckout sam nasłuchuje `@input="onFieldInput"` / `@change="onSelectChange"` — bez ingerencji w jego kod czy szablony.
+- **Kkkonrad_Fastcheckout** (`/checkout`) — obecne wersje renderują natywne formularze checkoutu Magento (`#co-shipping-form`, pola `vat_id`, `company`, `street[0]`…), więc działa ta sama ścieżka co w standardowym checkoutcie. Obsługa pól `data-wire-field` (`vatId`/`billingVatId` i warianty `billing*`) została dla starszych wersji Fastcheckout opartych na Magewire.
 
 Województwo z GUS trafia do `region_id`: obie implementacje przeładowują listę regionów asynchronicznie po zmianie kraju, więc opcja jest dopasowywana po etykiecie (bez rozróżniania wielkości liter) i ponawiana do ~2 s. Region ustawiany jest tylko wtedy, gdy adres faktycznie jest polski.
 
